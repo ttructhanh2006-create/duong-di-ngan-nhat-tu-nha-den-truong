@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Tìm đường ngắn nhất — Nhà ↔ Trường</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <h2 style="text-align: center;">TÌM ĐƯỜNG ĐI NGẮN NHẤT TỪ NHÀ ĐẾN TRƯỜNG</h2>
+    <div id="app">
+        <aside class="panel">
+            <div class="panel-header">
+                <h2> Tìm đường</h2>
+                <small class="sub">Chấm điểm → Nối → Tìm đường</small>
+            </div>
+
+            <div class="panel-section">
+                <label>1. Tải ảnh bản đồ (tùy chọn)</label>
+                <input id="bgInput" type="file" accept="image/*" />
+            </div>
+
+            <div class="panel-section">
+                <label>2. Nối nhanh</label>
+                <div class="row">
+                    <select id="selA" class="select"></select>
+                    <span class="arrow">→</span>
+                    <select id="selB" class="select"></select>
+                </div>
+                <div class="row">
+                    <input id="weightInput" type="number" placeholder="Khoảng cách (m)" value="100" min="1" />
+                    <button id="btnConnect" class="btn">Nối</button>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <label>3. Tìm đường</label>
+                <div class="row">
+                    <span>Từ</span>
+                    <select id="startSel" class="select full"></select>
+                </div>
+                <div class="row">
+                    <span>Đến</span>
+                    <select id="endSel" class="select full"></select>
+                </div>
+                <button id="btnRun" class="btn primary full">TÌM ĐƯỜNG</button>
+            </div>
+
+            <div class="panel-footer">
+                <small>Hướng dẫn: Click canvas để thêm điểm. Click 2 điểm lần lượt để nối đường. Click phải vào điểm để xóa.</small>
+            </div>
+        </aside>
+
+        <main class="map-wrap">
+            <canvas id="mapCanvas" width="1200" height="720"></canvas>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
